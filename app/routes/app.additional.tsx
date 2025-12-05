@@ -1,33 +1,17 @@
-import { useEffect, useState } from "react";
-import { SessionService, SerializedSession } from "../services/session-service.server";
+import { useLoaderData } from "react-router";
+import type { SerializedSession } from "../services/Session.server";
+
+export async function loader() {
+  const { listSessions } = await import("../services/Session.server");
+  const sessions = await listSessions();
+  return sessions;
+}
 
 export default function AdditionalPage() {
-  const [sessions, setSessions] = useState<SerializedSession[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const sessions = useLoaderData() as SerializedSession[];
 
-  // Obtener sesiones al montar componente
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const data = await SessionService.listSessions();
-        setSessions(data);
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      } catch (err: any) {
-        setError("Error al cargar sesiones");
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
-
-  if (loading) {
+  if (!sessions) {
     return <p>Cargando sesiones...</p>;
-  }
-
-  if (error) {
-    return <p style={{ color: "red" }}>{error}</p>;
   }
 
   return (

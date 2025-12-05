@@ -7,11 +7,7 @@ export type SerializedSession = Omit<Session, "userId" | "expires"> & {
   expires: string | null;
 };
 
-export const SessionService = {
-  /**
-   * Obtener todas las sesiones
-   */
-  async listSessions(): Promise<SerializedSession[]> {
+export async function listSessions(): Promise<SerializedSession[]> {
     const sessions = await db.session.findMany({
       orderBy: { shop: "asc" },
       take: 50,
@@ -22,12 +18,4 @@ export const SessionService = {
       userId: session.userId ? session.userId.toString() : null,
       expires: session.expires ? session.expires.toISOString() : null,
     }));
-  },
-
-  /**
-   * Obtener una sola sesión por ID
-   */
-  async getSession(id: string) {
-    return db.session.findUnique({ where: { id } });
-  },
-};
+}

@@ -1,6 +1,6 @@
 import type { Product } from "../models/product";
 
-const API_BASE_URL = "https://tu-api.com/api"; // cambia esto
+const API_BASE_URL = "https://fakestoreapi.com";
 
 export const ProductService = {
   /**
@@ -16,9 +16,6 @@ export const ProductService = {
     return response.json();
   },
 
-  /**
-   * Obtener un producto por ID
-   */
   async getProductById(id: number): Promise<Product> {
     const response = await fetch(`${API_BASE_URL}/products/${id}`);
 
@@ -29,9 +26,6 @@ export const ProductService = {
     return response.json();
   },
 
-  /**
-   * Crear producto
-   */
   async createProduct(product: Product): Promise<Product> {
     const response = await fetch(`${API_BASE_URL}/products`, {
       method: "POST",
@@ -46,9 +40,6 @@ export const ProductService = {
     return response.json();
   },
 
-  /**
-   * Actualizar producto
-   */
   async updateProduct(id: number, product: Product): Promise<Product> {
     const response = await fetch(`${API_BASE_URL}/products/${id}`, {
       method: "PUT",
@@ -63,9 +54,6 @@ export const ProductService = {
     return response.json();
   },
 
-  /**
-   * Eliminar producto
-   */
   async deleteProduct(id: number): Promise<boolean> {
     const response = await fetch(`${API_BASE_URL}/products/${id}`, {
       method: "DELETE",

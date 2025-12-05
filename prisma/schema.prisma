@@ -30,3 +30,34 @@ model Session {
   collaborator  Boolean?  @default(false)
   emailVerified Boolean?  @default(false)
 }
+
+model ShippingRate {
+  id            String   @id @default(cuid())
+  shop          String
+  country       String
+  baseRate      Float
+  weightFactor  Float    @default(0.5)
+  percentFactor Float    @default(0.02)
+  minDeliveryDays Int    @default(1)
+  maxDeliveryDays Int    @default(1)
+  serviceName   String
+  serviceCode   String   @unique
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([shop, country, serviceCode])
+}
+
+model ShippingQuote {
+  id            String   @id @default(cuid())
+  shop          String
+  cartId        String?
+  country       String
+  totalWeight   Float
+  totalPrice    Decimal
+  selectedRate  String?
+  rates         String
+  createdAt     DateTime @default(now())
+  expiresAt     DateTime
+}
